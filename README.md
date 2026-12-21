@@ -36,11 +36,10 @@ When all six parts pass, `python run_all.py` creates every table and chart in `r
 | File | Owner |
 |---|---|
 | `src/game.py`, `environment.py`, `agents.py`, `simulation.py`, `main.py`, `run_all.py` | Shared, already working |
-| `src/experiments.py` | Member 1 |
+| `src/experiments.py`, `run_member1.py` | Member 1 (done) |
 | `src/dominance.py` | Member 2 |
 | `src/pure_equilibrium.py` | Member 3 |
 | `src/mixed_equilibrium.py` | Member 4 |
 | `src/belief_learning.py` | Member 5 |
 | `src/sequential_game.py`, `src/charts.py` | Member 6 |
 | `report/report_outline.md` | Everyone |
-#

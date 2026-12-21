@@ -1,0 +1,5 @@
+demand,agent,average_cars_cleared,average_cars_waiting,maximum_cars_waiting,coordination_rate
+constant,fixed_time,20.008000000000003,34.9625,57.65,1.0
+constant,longest_queue,19.96525,42.2975,75.35,0.66625
+rush_hour,fixed_time,21.143250000000002,71.99,156.8,1.0
+rush_hour,longest_queue,21.059,76.40950000000001,156.05,0.6745
