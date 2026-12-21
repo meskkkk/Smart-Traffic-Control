@@ -1,5 +1,6 @@
 """MEMBER 5: beliefs, prediction of the opponent, and learning (fictitious play)."""
 from src.agents import TrafficAgent
+from src.game import ACTIONS
 
 
 class OpponentBelief:
@@ -11,11 +12,14 @@ class OpponentBelief:
 
     def update(self, observed_action):
         """Record one observed opponent action."""
-        raise NotImplementedError("Member 5: update")
+        # Add 1 to the count of the action we just saw.
+        self.action_counts[observed_action] += 1
 
     def probabilities(self):
         """Return a list with the predicted probability of each action."""
-        raise NotImplementedError("Member 5: probabilities")
+        # Each count divided by the total.
+        total = sum(self.action_counts)
+        return [count / total for count in self.action_counts]
 
 
 def best_response_to_belief(game, player, opponent_probabilities):
@@ -23,7 +27,20 @@ def best_response_to_belief(game, player, opponent_probabilities):
 
     Break ties with the lowest action number.
     """
-    raise NotImplementedError("Member 5: best_response_to_belief")
+    best_action = None
+    best_payoff = None
+    for own_action in ACTIONS:
+        # Average payoff: chance of each opponent action times what we would get.
+        expected_payoff = 0
+        for opponent_action in ACTIONS:
+            chance = opponent_probabilities[opponent_action]
+            payoff = game.payoff(player, own_action, opponent_action)
+            expected_payoff += chance * payoff
+        # Only a strictly higher value wins, so ties keep the lowest action number.
+        if best_payoff is None or expected_payoff > best_payoff:
+            best_action = own_action
+            best_payoff = expected_payoff
+    return best_action
 
 
 class BeliefLearningAgent(TrafficAgent):
@@ -36,7 +53,10 @@ class BeliefLearningAgent(TrafficAgent):
         self.belief = OpponentBelief()
 
     def choose_action(self, game, own_queues):
-        raise NotImplementedError("Member 5: BeliefLearningAgent.choose_action")
+        # Guess the other light, then pick the best reply.
+        probabilities = self.belief.probabilities()
+        return best_response_to_belief(game, self.player, probabilities)
 
     def observe(self, opponent_action):
-        raise NotImplementedError("Member 5: BeliefLearningAgent.observe")
+        # Remember what the other light actually did.
+        self.belief.update(opponent_action)
