@@ -1,3 +1,0 @@
-agent,average_cars_cleared,average_cars_waiting,maximum_cars_waiting,coordination_rate
-fixed_time,19.85,34.31,55,1.0
-longest_queue,19.9,37.55,58,0.67
