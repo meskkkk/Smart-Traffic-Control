@@ -1,0 +1,15 @@
+demand,agent,average_cars_cleared,average_cars_waiting,maximum_cars_waiting,coordination_rate
+constant,belief_learning,19.981749999999998,42.053,74.1,0.64975
+constant,dominance,20.003,38.664249999999996,68.4,0.799
+constant,fixed_time,20.008000000000003,34.9625,57.65,1.0
+constant,longest_queue,19.96525,42.2975,75.35,0.66625
+constant,mixed_nash,19.925,47.6445,86.45,0.64175
+constant,pure_nash,20.013749999999998,35.1745,55.6,0.85975
+constant,sequential,20.013749999999998,35.1745,55.6,0.85975
+rush_hour,belief_learning,21.05625,75.74575,147.0,0.654
+rush_hour,dominance,21.146,67.366,148.15,0.84475
+rush_hour,fixed_time,21.143250000000002,71.99,156.8,1.0
+rush_hour,longest_queue,21.059,76.40950000000001,156.05,0.6745
+rush_hour,mixed_nash,20.9115,96.33624999999999,190.6,0.6577500000000001
+rush_hour,pure_nash,21.204,46.09125,89.55,0.9067500000000001
+rush_hour,sequential,21.204,46.09125,89.55,0.9067500000000001
